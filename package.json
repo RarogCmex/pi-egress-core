@@ -8,12 +8,17 @@
     "type": "git",
     "url": "git+https://github.com/RarogCmex/pi-egress-core.git"
   },
+  "bugs": {
+    "url": "https://github.com/RarogCmex/pi-egress-core/issues"
+  },
+  "homepage": "https://github.com/RarogCmex/pi-egress-core#readme",
   "keywords": [
     "pi-package",
     "pi-egress",
     "undici",
     "dispatcher-hub",
-    "proxy-pool"
+    "proxy-pool",
+    "socks5"
   ],
   "engines": {
     "node": ">=22.19.0"
