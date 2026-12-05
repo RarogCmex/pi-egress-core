@@ -68,3 +68,40 @@ export {
   type ProxyRotatorOptions,
   type AttachSharedStateOptions,
 } from "./proxy-pool.js";
+export {
+  RETRYABLE_STATUSES,
+  headersToRecord,
+  bufferRequestBody,
+  resolveRetryDelayMs,
+  makeRetryFunction,
+  buildRetryAgentOptions,
+  withTransparentRetry,
+  type AbortSignalLike,
+  type TransportRetryConfig,
+  type RetryDecisionContext,
+  type RetryDelayConfig,
+  type RetryTargetDeps,
+  type ManagedDispatcher,
+} from "./transport-retry.js";
+export {
+  DEFAULT_REQUEST_HEADERS_TIMEOUT_MS,
+  DEFAULT_REQUEST_BODY_TIMEOUT_MS,
+  DEFAULT_TIMEOUT_CODE_PREFIX,
+  extractModelIdFromRequestBody,
+  isRequestTimeoutError,
+  withRequestTimeouts,
+  type RequestTimeoutEvent,
+  type RequestTimeoutsConfig,
+  type RequestTimeoutError,
+} from "./request-timeouts.js";
+export {
+  CONNECT_ERROR_CODES,
+  isConnectClassError,
+  hasSocks5Support,
+  normalizeProxyHref,
+  describeEndpointFailure,
+  createBareProxyAgent,
+  withProxyRing,
+  type ProxyRingOptions,
+  type ProxyRingHandle,
+} from "./proxy-ring.js";
