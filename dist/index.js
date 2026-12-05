@@ -7,3 +7,7 @@ export { DEFAULT_STATE_FILE_NAME, PROXY_QUARANTINE_MS, PROXY_ROUTE_AVOID_MS, isS
 export { RETRYABLE_STATUSES, headersToRecord, bufferRequestBody, resolveRetryDelayMs, makeRetryFunction, buildRetryAgentOptions, withTransparentRetry, } from "./transport-retry.js";
 export { DEFAULT_REQUEST_HEADERS_TIMEOUT_MS, DEFAULT_REQUEST_BODY_TIMEOUT_MS, DEFAULT_TIMEOUT_CODE_PREFIX, extractModelIdFromRequestBody, isRequestTimeoutError, withRequestTimeouts, } from "./request-timeouts.js";
 export { CONNECT_ERROR_CODES, isConnectClassError, hasSocks5Support, normalizeProxyHref, describeEndpointFailure, createBareProxyAgent, withProxyRing, } from "./proxy-ring.js";
+export { PROXY_PROBE_TIMEOUT_MS, PROXY_CHECK_CONCURRENCY, targetAcceptsStatus, bodyMatchesExpectation, samplePassed, strictVerdict, combineVerdicts, normalizeProxyEntry, canonicalProxyEntry, parseCandidateList, planIntake, mergeAccepted, pruneByDisplay, classifyProxyProbe, fastestOk, runProxyProbes, applyProbeResults, } from "./proxy-intake.js";
+export { PROVIDER_TARGETS, DEFAULT_PROVIDER_TARGETS, getProviderTarget, resolveAuditTargets, } from "./audit-targets.js";
+export { DEFAULT_EGRESS_IP_URL, DEFAULT_AUDIT_ROUNDS, DEFAULT_AUDIT_TIMEOUT_MS, DEFAULT_AUDIT_SLOW_MS, DEFAULT_AUDIT_CONCURRENCY, closeAuditAgents, probeTargetOnce, probeExitSeries, probeExitAgainstTargets, auditProxyPool, runProxyPoolAuditCli, } from "./audit-engine.js";
+export { runSchemeChecks, runProxyPoolAcceptance, runProxyPoolAcceptanceCli, } from "./acceptance-engine.js";
