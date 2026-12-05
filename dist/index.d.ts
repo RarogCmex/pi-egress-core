@@ -1,4 +1,5 @@
 export { normalizeOrigin, isPrivateOrLoopbackHost } from "./host.js";
+export { renamePortable, writeFileAtomic0600, resolveAgentDir, } from "./fs-utils.js";
 export { resolvePiUndici, type DispatcherLike, type UndiciDispatcherConstructor, type UndiciModuleLike, type ResolvePiUndiciOptions, type ResolvePiUndiciResult, } from "./undici.js";
 export { HUB_SYMBOL, HUB_PRIORITIES, getOrCreateDispatcherHub, resetHubForTests, type DispatcherHub, type HubRouteEntry, type HubRouteInfo, type ResetHubOptions, } from "./hub.js";
 export { ALLOWED_PROXY_SCHEMES, normalizeProxyScheme, redactProxyCredentials, maskProxy, parseProxyUrl, interpolateEnvValue, parseProxyList, type ParsedProxyUrl, type ProxyEndpoint, type ParseProxyListOptions, type ParseProxyListResult, } from "./proxy-url.js";

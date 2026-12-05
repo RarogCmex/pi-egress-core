@@ -11,12 +11,12 @@ Provides provider-independent proxy pooling, exit rotation and quarantine, `undi
 
 ## Installation
 
-Add `@rarogcmex/pi-egress-core` directly from GitHub tag `v0.1.0` in your `package.json`:
+Add `@rarogcmex/pi-egress-core` directly from GitHub tag `v0.1.1` in your `package.json`:
 
 ```json
 {
   "dependencies": {
-    "@rarogcmex/pi-egress-core": "github:RarogCmex/pi-egress-core#v0.1.0"
+    "@rarogcmex/pi-egress-core": "github:RarogCmex/pi-egress-core#v0.1.1"
   }
 }
 ```
@@ -24,7 +24,7 @@ Add `@rarogcmex/pi-egress-core` directly from GitHub tag `v0.1.0` in your `packa
 Or install via npm:
 
 ```bash
-npm install --omit=dev --omit=peer github:RarogCmex/pi-egress-core#v0.1.0
+npm install --omit=dev --omit=peer github:RarogCmex/pi-egress-core#v0.1.1
 ```
 
 Because `dependencies` is `{}` and there are no `peerDependencies`, `pi install git:...` and `pi update` resolve and run the package immediately on Node 22+ native ESM without build steps.
@@ -40,13 +40,14 @@ Because `dependencies` is `{}` and there are no `peerDependencies`, `pi install 
 
 All public symbols are re-exported from the package root (`@rarogcmex/pi-egress-core`):
 
-### 1. `DispatcherHub` v1 & `undici` Resolution (`hub`, `undici`, `host`)
+### 1. `DispatcherHub` v1, `undici` Resolution, & Portable Filesystem Helpers (`hub`, `undici`, `host`, `fs-utils`)
 
 - `HUB_SYMBOL` (`Symbol.for("pi.egress.hub.v1")`), `HUB_PRIORITIES` (`SPECIALIZED_PROVIDER: 100`, `TRANSPORT_WRAPPER: 50`, `EGRESS_ROUTE: 10`, `GLOBAL_DEFAULT: 1`)
 - `getOrCreateDispatcherHub(globalObject?)` — returns the singleton v1 `DispatcherHub` (`register`, `unregister`, `ensureInstalled`, `listRoutes`, `getFallback`)
 - `resetHubForTests(options?)` — isolated hub reset helper for tests
 - `resolvePiUndici(options?)` — resolves `undici` from the host entrypoint (`argv[1]` / `mainFilename`, following symlinks) with actionable diagnostics
 - `normalizeOrigin(input)`, `isPrivateOrLoopbackHost(host)` — origin normalization and unconditional bypass checks (`localhost`, `127.0.0.0/8`, `::1`, `10/8`, `172.16/12`, `192.168/16`, `169.254/16`, `*.local`, etc.)
+- `writeFileAtomic0600(targetPath, content)`, `renamePortable(tmp, target)`, `resolveAgentDir(env?)` — Windows-safe atomic `0600` file persistence and `PI_CODING_AGENT_DIR` resolution
 
 ### 2. `EgressConfig` (`egress-config`)
 

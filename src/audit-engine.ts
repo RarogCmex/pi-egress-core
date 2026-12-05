@@ -5,7 +5,6 @@ import {
   readFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
-import { homedir } from "node:os";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import {
   PROVIDER_TARGETS,
@@ -13,7 +12,7 @@ import {
   type TargetOverrideMap,
 } from "./audit-targets.js";
 import { DEFAULT_EGRESS_FILE_NAME, EgressConfig } from "./egress-config.js";
-import { writeFileAtomic0600 } from "./fs-utils.js";
+import { resolveAgentDir, writeFileAtomic0600 } from "./fs-utils.js";
 import {
   bodyMatchesExpectation,
   canonicalProxyEntry,
@@ -582,11 +581,6 @@ type PoolStore =
       read: () => string[];
       write: (entries: string[]) => string;
     };
-
-function resolveAgentDir(env: Record<string, string | undefined>): string {
-  const fromEnv = env.PI_CODING_AGENT_DIR;
-  return fromEnv && fromEnv.trim() ? fromEnv.trim() : join(homedir(), ".pi", "agent");
-}
 
 function createBackup0600(filePath: string): string {
   const backup = `${filePath}.bak-${Date.now()}`;

@@ -1,5 +1,10 @@
 export { normalizeOrigin, isPrivateOrLoopbackHost } from "./host.js";
 export {
+  renamePortable,
+  writeFileAtomic0600,
+  resolveAgentDir,
+} from "./fs-utils.js";
+export {
   resolvePiUndici,
   type DispatcherLike,
   type UndiciDispatcherConstructor,

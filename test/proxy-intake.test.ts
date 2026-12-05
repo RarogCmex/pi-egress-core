@@ -320,6 +320,24 @@ describe("proxy-intake probe classification, bounded scheduling, and rotator app
     assert.equal(classifyProxyProbe({ status: 502 }), "ok");
     assert.equal(classifyProxyProbe({ error: Object.assign(new Error("connect"), { code: "ECONNREFUSED" }) }), "unreachable");
     assert.equal(
+      classifyProxyProbe({ error: Object.assign(new Error("socks5"), { code: "ESOCKS5UNSUPPORTED" }) }),
+      "unreachable",
+    );
+    assert.equal(
+      classifyProxyProbe({
+        error: Object.assign(new Error("outer"), {
+          cause: Object.assign(new Error("inner"), { code: "UND_ERR_SOCKS5_GENERAL_FAILURE" }),
+        }),
+      }),
+      "unreachable",
+    );
+    assert.equal(
+      classifyProxyProbe({
+        error: new AggregateError([Object.assign(new Error("v6"), { code: "ENETUNREACH" })], "all failed"),
+      }),
+      "unreachable",
+    );
+    assert.equal(
       classifyProxyProbe({
         error: new Error("Proxy response (407) !== 200 when HTTP Tunneling"),
       }),

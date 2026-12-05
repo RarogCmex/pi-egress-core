@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
-import { homedir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { closeAuditAgents } from "./audit-engine.js";
 import { getProviderTarget } from "./audit-targets.js";
 import { DEFAULT_EGRESS_FILE_NAME, EgressConfig, resolveProviderOrigin } from "./egress-config.js";
+import { resolveAgentDir } from "./fs-utils.js";
 import { applyProbeResults, PROXY_CHECK_CONCURRENCY, PROXY_PROBE_TIMEOUT_MS, runProxyProbes, } from "./proxy-intake.js";
 import { ProxyPool, ProxyRotator } from "./proxy-pool.js";
 import { maskProxy, parseProxyList, parseProxyUrl, redactProxyCredentials } from "./proxy-url.js";
@@ -40,10 +40,6 @@ export function runSchemeChecks() {
     const socks5hNormalized = Boolean(normalized.href?.startsWith("socks5://"));
     const passed = rejectedInvalidCount >= 2 && socks5hNormalized;
     return { passed, rejectedInvalidCount, socks5hNormalized, items };
-}
-function resolveAgentDir(env) {
-    const fromEnv = env.PI_CODING_AGENT_DIR;
-    return fromEnv && fromEnv.trim() ? fromEnv.trim() : join(homedir(), ".pi", "agent");
 }
 function resolveAcceptanceUndici(injected, cwd) {
     if (injected)

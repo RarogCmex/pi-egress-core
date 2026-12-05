@@ -1,4 +1,5 @@
 export { normalizeOrigin, isPrivateOrLoopbackHost } from "./host.js";
+export { renamePortable, writeFileAtomic0600, resolveAgentDir, } from "./fs-utils.js";
 export { resolvePiUndici, } from "./undici.js";
 export { HUB_SYMBOL, HUB_PRIORITIES, getOrCreateDispatcherHub, resetHubForTests, } from "./hub.js";
 export { ALLOWED_PROXY_SCHEMES, normalizeProxyScheme, redactProxyCredentials, maskProxy, parseProxyUrl, interpolateEnvValue, parseProxyList, } from "./proxy-url.js";

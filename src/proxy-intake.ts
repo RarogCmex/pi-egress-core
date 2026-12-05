@@ -1,4 +1,5 @@
 import { ProxyRotator } from "./proxy-pool.js";
+import { isConnectClassError } from "./proxy-ring.js";
 import { maskProxy, parseProxyUrl, redactProxyCredentials } from "./proxy-url.js";
 
 export const PROXY_PROBE_TIMEOUT_MS = 10_000;
@@ -451,36 +452,8 @@ export interface ProxyProbePlan {
   skipped: number;
 }
 
-const PROXY_TUNNEL_REJECTED_RE = /Proxy response \(\d{3}\) !== 200 when HTTP Tunneling/;
-
-export const INTAKE_CONNECT_ERROR_CODES: ReadonlySet<string> = new Set([
-  "ECONNREFUSED",
-  "ECONNRESET",
-  "ENOTFOUND",
-  "EAI_AGAIN",
-  "ETIMEDOUT",
-  "EPIPE",
-  "EHOSTUNREACH",
-  "ENETUNREACH",
-  "UND_ERR_CONNECT_TIMEOUT",
-  "UND_ERR_SOCKET",
-  "EPROXYAUTH",
-]);
-
-function isProbeConnectError(err: unknown, depth = 0): boolean {
-  if (!err || typeof err !== "object" || depth > 4) return false;
-  const record = err as { code?: unknown; message?: unknown; cause?: unknown; errors?: unknown };
-  if (typeof record.code === "string") {
-    if (INTAKE_CONNECT_ERROR_CODES.has(record.code)) return true;
-    if (record.code.startsWith("UND_ERR_SOCKS5")) return true;
-  }
-  if (typeof record.message === "string" && PROXY_TUNNEL_REJECTED_RE.test(record.message)) return true;
-  if (typeof record.message === "string" && /^SOCKS5 (?:connection|authentication) timeout$/.test(record.message)) {
-    return true;
-  }
-  if (record.cause && isProbeConnectError(record.cause, depth + 1)) return true;
-  if (Array.isArray(record.errors) && record.errors.some((e) => isProbeConnectError(e, depth + 1))) return true;
-  return false;
+function isProbeConnectError(err: unknown): boolean {
+  return isConnectClassError(err);
 }
 
 export function classifyProxyProbe(result: { status?: number; error?: unknown }): ProxyProbeOutcome {

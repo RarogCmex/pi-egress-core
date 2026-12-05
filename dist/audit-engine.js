@@ -1,10 +1,9 @@
 import { chmodSync, copyFileSync, existsSync, readFileSync, } from "node:fs";
 import { createRequire } from "node:module";
-import { homedir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { PROVIDER_TARGETS, resolveAuditTargets, } from "./audit-targets.js";
 import { DEFAULT_EGRESS_FILE_NAME, EgressConfig } from "./egress-config.js";
-import { writeFileAtomic0600 } from "./fs-utils.js";
+import { resolveAgentDir, writeFileAtomic0600 } from "./fs-utils.js";
 import { bodyMatchesExpectation, canonicalProxyEntry, combineVerdicts, mergeAccepted, parseCandidateList, planIntake, pruneByDisplay, runProxyProbes, samplePassed, strictVerdict, targetAcceptsStatus, } from "./proxy-intake.js";
 import { parseProxiesFileContent } from "./proxy-pool.js";
 import { maskProxy, redactProxyCredentials } from "./proxy-url.js";
@@ -361,10 +360,6 @@ export async function auditProxyPool(options) {
     finally {
         await closeAuditAgents(agentCache);
     }
-}
-function resolveAgentDir(env) {
-    const fromEnv = env.PI_CODING_AGENT_DIR;
-    return fromEnv && fromEnv.trim() ? fromEnv.trim() : join(homedir(), ".pi", "agent");
 }
 function createBackup0600(filePath) {
     const backup = `${filePath}.bak-${Date.now()}`;

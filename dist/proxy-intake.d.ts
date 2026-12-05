@@ -142,7 +142,6 @@ export interface ProxyProbePlan {
     probed: number;
     skipped: number;
 }
-export declare const INTAKE_CONNECT_ERROR_CODES: ReadonlySet<string>;
 export declare function classifyProxyProbe(result: {
     status?: number;
     error?: unknown;

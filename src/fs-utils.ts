@@ -1,5 +1,6 @@
 import { chmodSync, copyFileSync, mkdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { homedir } from "node:os";
+import { dirname, join } from "node:path";
 
 export function renamePortable(tmp: string, target: string): void {
   try {
@@ -29,4 +30,9 @@ export function fileStamp(path: string): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+export function resolveAgentDir(env: Record<string, string | undefined> = process.env): string {
+  const fromEnv = env.PI_CODING_AGENT_DIR;
+  return fromEnv && fromEnv.trim() ? fromEnv.trim() : join(homedir(), ".pi", "agent");
 }

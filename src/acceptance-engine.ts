@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
-import { homedir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { closeAuditAgents, type AuditUndiciLike } from "./audit-engine.js";
 import { getProviderTarget } from "./audit-targets.js";
 import { DEFAULT_EGRESS_FILE_NAME, EgressConfig, resolveProviderOrigin } from "./egress-config.js";
+import { resolveAgentDir } from "./fs-utils.js";
 import {
   applyProbeResults,
   PROXY_CHECK_CONCURRENCY,
@@ -99,11 +99,6 @@ export interface AcceptanceRunResult {
 export interface AcceptanceEngineDefaults extends AcceptanceRunOptions {
   stdout?: (line: string) => void;
   stderr?: (line: string) => void;
-}
-
-function resolveAgentDir(env: Record<string, string | undefined>): string {
-  const fromEnv = env.PI_CODING_AGENT_DIR;
-  return fromEnv && fromEnv.trim() ? fromEnv.trim() : join(homedir(), ".pi", "agent");
 }
 
 function resolveAcceptanceUndici(
