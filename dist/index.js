@@ -12,3 +12,4 @@ export { PROXY_PROBE_TIMEOUT_MS, PROXY_CHECK_CONCURRENCY, targetAcceptsStatus, b
 export { PROVIDER_TARGETS, DEFAULT_PROVIDER_TARGETS, getProviderTarget, resolveAuditTargets, } from "./audit-targets.js";
 export { DEFAULT_EGRESS_IP_URL, DEFAULT_AUDIT_ROUNDS, DEFAULT_AUDIT_TIMEOUT_MS, DEFAULT_AUDIT_SLOW_MS, DEFAULT_AUDIT_CONCURRENCY, closeAuditAgents, probeTargetOnce, probeExitSeries, probeExitAgainstTargets, auditProxyPool, runProxyPoolAuditCli, } from "./audit-engine.js";
 export { runSchemeChecks, runProxyPoolAcceptance, runProxyPoolAcceptanceCli, } from "./acceptance-engine.js";
+export { HEALTH_TARGETS, DEFAULT_HEALTH_TIMEOUT_MS, DEFAULT_HEALTH_SLOW_MS, DEFAULT_HEALTH_ROUNDS, DEFAULT_EXIT_HEALTH_CONCURRENCY, MAX_EXIT_HEALTH_CONCURRENCY, isPrivateIp, probeHealthTargetOnce, probeDirectHealth, probeExitHealth, runExitHealth, } from "./exit-health.js";

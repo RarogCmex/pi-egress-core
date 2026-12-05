@@ -11,12 +11,12 @@ Provides provider-independent proxy pooling, exit rotation and quarantine, `undi
 
 ## Installation
 
-Add `@rarogcmex/pi-egress-core` directly from GitHub tag `v0.1.1` in your `package.json`:
+Add `@rarogcmex/pi-egress-core` directly from GitHub tag `v0.1.2` in your `package.json`:
 
 ```json
 {
   "dependencies": {
-    "@rarogcmex/pi-egress-core": "github:RarogCmex/pi-egress-core#v0.1.1"
+    "@rarogcmex/pi-egress-core": "github:RarogCmex/pi-egress-core#v0.1.2"
   }
 }
 ```
@@ -24,7 +24,7 @@ Add `@rarogcmex/pi-egress-core` directly from GitHub tag `v0.1.1` in your `packa
 Or install via npm:
 
 ```bash
-npm install --omit=dev --omit=peer github:RarogCmex/pi-egress-core#v0.1.1
+npm install --omit=dev --omit=peer github:RarogCmex/pi-egress-core#v0.1.2
 ```
 
 Because `dependencies` is `{}` and there are no `peerDependencies`, `pi install git:...` and `pi update` resolve and run the package immediately on Node 22+ native ESM without build steps.
@@ -108,6 +108,15 @@ Canonical multi-provider keyless audit engine and CLI runner:
 Offline scheme + bounded-concurrency probe acceptance runner:
 
 - `runSchemeChecks()`, `runProxyPoolAcceptance(options)`, `runProxyPoolAcceptanceCli(argv, deps?)`
+
+### 10. `exit-health` (`exit-health`)
+
+Provider-independent transport-level exit health engine (without querying AI provider endpoints):
+
+- `HEALTH_TARGETS` — default non-AI targets (`cloudflare-trace`, `cloudflare-dns-trace`, `ipify`, `aws-checkip`)
+- `isPrivateIp(ip)` — rejects IPv4/IPv6 loopback, RFC1918, ULA, link-local, unspecified, CGNAT, and multicast egress IPs
+- `probeHealthTargetOnce(options)`, `probeDirectHealth(options)` — direct baseline via hub fallback / plain `undici` and per-target proxy probes via `createBareProxyAgent`
+- `probeExitHealth(options)`, `runExitHealth(endpoints, options)` — multi-target, multi-round bounded-concurrency (`<= 2`) abortable health sweep classifying exits as `ok` | `slow` | `unreachable` | `hijack` | `unknown` with credential redaction
 
 ## Development & Testing
 
